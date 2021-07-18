@@ -161,8 +161,9 @@ conn.on('open', (result) => {
 //     console.log('sfdsf');
 // })
 conn.on('close', ({ reason }) => {
+  const numbb = conn.user.jid;
     if (reason == 'invalid_session') {
-        const nomors =  phoneNumberFormatter(conn.user.jid);
+        const nomors =  phoneNumberFormatter(numbb);
         const nomor = nomors.replace(/\D/g, '');
         if (fs.existsSync(`./whatsapp-session-${nomor}.json`)) {
             fs.unlinkSync(`./whatsapp-session-${nomor}.json`);
