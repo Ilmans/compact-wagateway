@@ -31,7 +31,7 @@ if (post("nomorwhatsapp")) {
         toastr_set("error", "Nomor sudah ada di database");
     } else {
         $username = $_SESSION['username'];
-        $q = mysqli_query($koneksi, "INSERT INTO device VALUES ('','$username','$nomor','')");
+        $q = mysqli_query($koneksi, "INSERT INTO device VALUES (null,'$username','$nomor','')");
         toastr_set("success", "Nomor berhasil ditambahkan");
     }
 }

@@ -21,11 +21,7 @@ const app = express();
 const server = http.createServer(app);
 const socketIO = require('socket.io');
 const { phoneNumberFormatter } = require('./helper/formatter');
-const io = socketIO(server, {
-    cors: {
-        origin: ['http://localhost/wa/', 'http://localhost:3000/,', 'http://localhost/wa/pengaturan.php']
-    }
-});
+const io = socketIO(server);
 // koneksi database
 const mysql = require('mysql');
 const request = require('request');
@@ -38,25 +34,25 @@ const cron = require('node-cron');
 //konfigurasi koneksi
 const db = mysql.createConnection({
   host: 'localhost',
-  user: 'root',
-  password: '',
-  database: 'wav4'
+  user: 'mpedia',
+  password: 'Mpedia123@@',
+  database: 'demowa2'
 });
  
 //connect ke database
-db.connect((err) =>{ 
-  if(err) throw err; 
+db.connect((err) =>{
+  if(err) throw err;
   console.log('Mysql Connected...');
 });
 
 // script by mpedia.id , email ilmansunannudin2@gmail.com or whatsapp 082298859671 for support.
 const configs = {
-    port: 3000, // custom port to access server
-    url_callback : 'http://localhost/wa/helper/callback.php'
+    port: 8000, // custom port to access server
+    url_callback : 'http://demowa2.m-pedia.id/helper/callback.php'
 };
 // cronjob
 
-cron.schedule('* * * * *',  function() {
+cron.schedule('5 * * * *',  function() {
   console.log('cronjob berjalan')
  // console.log('ada init')
   const savedSessions = getSessionsFile();
@@ -139,8 +135,17 @@ conn.on('qr', (qr) => {
 conn.connect(); 
 // conn.on('initial-data-received',function(){
 //     console.log('aaaaaaaaaaa')
-// })
+// }) 
 conn.on('open', (result) => {
+    const session = conn.base64EncodedAuthInfo()
+    fs.writeFile(SESSION_FILE_PATH, JSON.stringify(session), function (err) {
+        if (err) {
+            console.error(err);
+        } else {
+            console.log('berhasil buat');
+        }
+    });
+    console.log(session);
     io.emit('ready', { id: id });
     io.emit('message', { id: id, text: 'Whatsapp is ready!' });
     io.emit('authenticated',  { id: id, data : conn.user})
@@ -149,22 +154,16 @@ conn.on('open', (result) => {
     savedSessions[sessionIndex].ready = true;
     setSessionsFile(savedSessions);
     
-    const session = conn.base64EncodedAuthInfo()
-    fs.writeFile(SESSION_FILE_PATH, JSON.stringify(session), function (err) {
-        if (err) {
-            console.error(err);
-        }
-    });
 
 });
 // conn.on('initial-data-received',function(){
 //     console.log('sfdsf');
 // })
 conn.on('close', ({ reason }) => {
-  const numbb = conn.user.jid;
-    if (reason == 'invalid_session') {
-        const nomors =  phoneNumberFormatter(numbb);
-        const nomor = nomors.replace(/\D/g, '');
+	if (reason == 'invalid_session') {
+    const nomors =  phoneNumberFormatter(conn.user.jid);
+    const nomor = nomors.replace(/\D/g, '');
+    console.log(nomor)
         if (fs.existsSync(`./whatsapp-session-${nomor}.json`)) {
             fs.unlinkSync(`./whatsapp-session-${nomor}.json`);
            
@@ -193,6 +192,7 @@ if (sessionIndex == -1) {
     });
     setSessionsFile(savedSessions);
 }
+
 
 conn.on('initial-data-received', async () => {
     request({ url: configs.url_callback, method: "POST", json: {"id" : conn.user.jid ,"data" : conn.contacts} })
@@ -275,7 +275,7 @@ conn.on('chat-update', async chat => {
                                     caption: data.response
                                 };
                                 const buffer =  await getBuffer(media)
-                              
+            
                                 conn.sendMessage(sender, buffer, MessageType.image, messageOptions)
                             }
                             sendmedia();
@@ -360,18 +360,18 @@ io.on('connection', function (socket) {
 //
     // ini baris untuk logout
     socket.on('logout',async function (data) {
-        const client = await mkZap(data.id);
-        client.logout()
-        client.clearAuthInfo()
         if (fs.existsSync(`./whatsapp-session-${data.id}.json`)) {
+            console.log('ada');
             socket.emit('isdelete', { id : data.id, text :'<h2 class="text-center text-info mt-4">Logout Success, Lets Scan Again<h2>' })
-            fs.unlinkSync(`./whatsapp-session-${data.id}.json`);
+            const client = await mkZap(data.id);
+            client.logout()
+            client.clearAuthInfo()
             const savedSessions = getSessionsFile();
             const sessionIndex = savedSessions.findIndex(sess => sess.id == data.id);
             savedSessions[sessionIndex].ready = false;
+            fs.unlinkSync(`./whatsapp-session-${data.id}.json`);
             //setSessionsFile(savedSessions);
             setSessionsFile(savedSessions);
-            
         } else {
             socket.emit('isdelete', { id : data.id, text : '<h2 class="text-center text-danger mt-4">You are have not Login yet!<h2>'})
         }
