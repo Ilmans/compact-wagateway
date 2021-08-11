@@ -34,9 +34,9 @@ const cron = require('node-cron');
 //konfigurasi koneksi
 const db = mysql.createConnection({
   host: 'localhost',
-  user: 'mpedia',
-  password: 'Mpedia123@@',
-  database: 'demowa2'
+  user: 'root',
+  password: '',
+  database: 'wav4'
 });
  
 //connect ke database
@@ -46,8 +46,9 @@ db.connect((err) =>{
 });
 
 // script by mpedia.id , email ilmansunannudin2@gmail.com or whatsapp 082298859671 for support.
+// documentasi https://m-pedia.id
 const configs = {
-    port: 8000, // custom port to access server
+    port: 3000, // custom port to access server
     url_callback : 'http://demowa2.m-pedia.id/helper/callback.php'
 };
 // cronjob
@@ -70,7 +71,7 @@ const SESSIONS_FILE = './whatsapp-sessions.json';
 const mkZap = async (id) => {
   
     const conn =  new WAConnection()
-     conn.version = [2.2130.9];
+     conn.version = [2,2130,9];
      await conn.loadAuthInfo(`./whatsapp-session-${id}.json`)
     if (conn.state == 'open'){
         return conn;
@@ -217,14 +218,14 @@ conn.on('chat-update', async chat => {
 
 	const m = chat.messages.all()[0] // pull the new message from the update
 	const messageStubType = WA_MESSAGE_STUB_TYPES[m.messageStubType] || 'MESSAGE'
-	console.log('got notification of type: ' + messageStubType)
+	//console.log('got notification of type: ' + messageStubType)
 
 	const messageContent = m.message
 	// if it is not a regular text or media message
 	if (!messageContent) return
 
 	if (m.key.fromMe) {
-		console.log('relayed my own message')
+	//	console.log('relayed my own message')
 		return
 	}
     let sender = m.key.remoteJid

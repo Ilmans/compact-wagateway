@@ -1,8 +1,8 @@
 {
-  "name": "unofficial-wa-bot",
-  "version": "1.0.0",
-  "description": "Unofficial WhatsApp Rest API",
-  "main": "server.js",
+  "name": "@adiwajshing/baileys",
+  "version": "3.5.2",
+  "description": "WhatsApp Web API",
+  "homepage": "https://github.com/adiwajshing/Baileys",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

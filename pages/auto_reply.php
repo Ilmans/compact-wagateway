@@ -196,8 +196,7 @@ require_once('../templates/header.php');
                     <br>
                     <label> Media </label>
                         <input type="file" name="media" class="form-control">
-                    <p class="text-small text-danger">*support pdf dan jpg/png only  *Opsional</p>
-                        <br>
+                    <p class="text-small text-danger">*support jpg only 
                     <label> Response </label>
                     <textarea name="response" class="form-control" required></textarea>
                     <br>

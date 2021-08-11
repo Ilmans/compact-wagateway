@@ -1,5 +1,6 @@
 <?php
-
+// source code by ilman sunanuddin
+// documentasi https:/m-pedia.id
 $host = "localhost";
 $username = "root";
 $password = "";

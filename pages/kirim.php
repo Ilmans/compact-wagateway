@@ -79,7 +79,7 @@ if (post("pesan")) {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `media`, `jadwal`, `make_by`)
             VALUES('$sender','$n', '$pesannya', '$media', '$jadwal', '$username')");
             }
-            var_dump($q);
+           // var_dump($q);
         }
     }
 
