@@ -70,7 +70,7 @@ const SESSIONS_FILE = './whatsapp-sessions.json';
 const mkZap = async (id) => {
   
     const conn =  new WAConnection()
-     conn.version = [2, 2119, 6];
+     conn.version = [2.2130.9];
      await conn.loadAuthInfo(`./whatsapp-session-${id}.json`)
     if (conn.state == 'open'){
         return conn;
