@@ -24,7 +24,7 @@ foreach ($data['data'] as $d) {
             toastr_set("error", "Kontak dari nomor wa sender tersebut sudah ada di tabase");
         } else {
 
-            $insert = mysqli_query($koneksi, "INSERT INTO all_contacts VALUES('','$sender','$number','$nama','$type')");
+            $insert = mysqli_query($koneksi, "INSERT INTO all_contacts VALUES(null,'$sender','$number','$nama','$type')");
             toastr_set("success", "Berhasil Ambil Kontak");
         }
     }

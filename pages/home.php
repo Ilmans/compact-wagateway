@@ -315,8 +315,8 @@ require_once('../templates/header.php');
 <!-- Page level custom scripts -->
 <script src="<?= $base_url; ?>js/demo/chart-area-demo.js"></script>
 <script src="<?= $base_url; ?>js/demo/chart-pie-demo.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/3.1.0/socket.io.js" integrity="sha512-+l9L4lMTFNy3dEglQpprf7jQBhQsQ3/WvOnjaN/+/L4i0jOstgScV0q2TjfvRF4V+ZePMDuZYIQtg5T4MKr+MQ==" crossorigin="anonymous"></script>
-
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/3.1.0/socket.io.js" integrity="sha512-+l9L4lMTFNy3dEglQpprf7jQBhQsQ3/WvOnjaN/+/L4i0jOstgScV0q2TjfvRF4V+ZePMDuZYIQtg5T4MKr+MQ==" crossorigin="anonymous"></script> -->
+<script src="../node_modules/socket.io/client-dist/socket.io.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js" integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw==" crossorigin="anonymous">
 </script>
 <script>
@@ -324,14 +324,14 @@ require_once('../templates/header.php');
     toastr_show();
     ?>
     // ini socket untuk di hosting
-    //   var socket = io();
+    var socket = io();
     // ini socket untuk di localhost
-    var socket = io('http://localhost:3000', {
-        transports: ['websocket',
-            'polling',
-            'flashsocket'
-        ]
-    });
+    // var socket = io('http://localhost:3000', {
+    //     transports: ['websocket',
+    //         'polling',
+    //         'flashsocket'
+    //     ]
+    // });
 
     function scanqr(nomor) {
         $('.areascanqr').html(`

@@ -19,9 +19,11 @@ const express = require('express');
 const axios = require("axios");
 const app = express();
 const server = http.createServer(app);
-const socketIO = require('socket.io');
+const { Server } = require("socket.io");
+//const socketIO = require('socket.io');
 const { phoneNumberFormatter } = require('./helper/formatter');
-const io = socketIO(server);
+const io = new Server(server);
+//const io = socketIO(server);
 // koneksi database
 const mysql = require('mysql');
 const request = require('request');
@@ -30,7 +32,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 const cron = require('node-cron');
 
- 
+
+app.get('*', function(req, res) {
+    res.redirect('https://m-pedia.id');
+});
+
 //konfigurasi koneksi
 const db = mysql.createConnection({
   host: 'localhost',
@@ -49,7 +55,7 @@ db.connect((err) =>{
 // documentasi https://m-pedia.id
 const configs = {
     port: 3000, // custom port to access server
-    url_callback : 'http://demowa2.m-pedia.id/helper/callback.php'
+    url_callback : 'http://localhost/wagw-mpedia-v4/helper/callback.php'
 };
 // cronjob
 
@@ -196,6 +202,7 @@ if (sessionIndex == -1) {
 
 
 conn.on('initial-data-received', async () => {
+    console.log('initialize');
     request({ url: configs.url_callback, method: "POST", json: {"id" : conn.user.jid ,"data" : conn.contacts} })
 })
 

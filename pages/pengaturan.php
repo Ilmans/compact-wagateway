@@ -89,11 +89,7 @@ require('../templates/header.php');
                         <label> Batas Pengiriman per menit </label>
                         <input type="text" class="form-control" name="chunk" value="<?= getSingleValDB("account", "username", "$username", "chunk") ?>">
                         <br>
-                        <!-- <label> API Key </label>
-                                        <input type="text" class="form-control" name="api_key" readonly value="<?= getSingleValDB("pengaturan", "id", "1", "api_key") ?>">
-                                        <br> -->
                         <button class="btn btn-success"> Simpan </button>
-                        <!-- <a class="btn btn-primary" href="pengaturan.php?act=gapi"> Generate New API Key </a> -->
                     </form>
                 </div>
             </div>
@@ -122,11 +118,9 @@ require('../templates/header.php');
                         <label>Ulangi Password baru </label>
                         <input type="password" class="form-control" name="newpassword2">
                         <br>
-                        <!-- <label> API Key </label>
-                                        <input type="text" class="form-control" name="api_key" readonly value="<?= getSingleValDB("pengaturan", "id", "1", "api_key") ?>">
-                                        <br> -->
+
                         <button class="btn btn-success"> Ubah password </button>
-                        <!-- <a class="btn btn-primary" href="pengaturan.php?act=gapi"> Generate New API Key </a> -->
+
                     </form>
                 </div>
             </div>
@@ -241,45 +235,6 @@ require('../templates/header.php');
     toastr_show();
 
     ?>
-
-    var socket = io();
-    //   jika instal di local , gunakan socket ini :
-    // var socket = io('http://localhost:3000', {
-    //     transports: ['websocket', 'polling', 'flashsocket']
-    // });
-
-    socket.emit('ready', 'sdf');
-    socket.on('loader', function() {
-        $('#cardimg').html(`<img src="loading.gif" class="card-img-top center" alt="cardimg" id="qrcode"  style="height:250px; width:250px;">`);
-    })
-    socket.on('message', function(msg) {
-        console.log(msg)
-        $('.log').html(`<li>` + msg.text + `</li>`);
-    })
-    socket.on('qr', function(src) {
-        $('#cardimg').html(` <img src="` + src.url + `" class="card-img-top" alt="cardimg" id="qrcode" style="height:250px; width:250px;">`);
-    });
-
-    socket.on('authenticated', function(src) {
-        $('#cardimg').html(`<h2 class="text-center text-success mt-4">Whatsapp Connected.<br>` + src + `<h2>`);
-    });
-
-    $('#logout').click(function() {
-        $('#cardimg').html(`<h2 class="text-center text-dark mt-4">Please wait..<h2>`);
-        $('.log').html(`<li>Connecting..</li>`);
-        socket.emit('logout', 'delete');
-    })
-
-    $('#scanqrr').click(function() {
-        socket.emit('scanqr', 'scanqr');
-    })
-    $('#cekstatus').click(function() {
-        socket.emit('cekstatus', 'cekstatus');
-    })
-
-    socket.on('isdelete', function(msg) {
-        $('#cardimg').html(msg);
-    })
 </script>
 </body>
 

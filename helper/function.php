@@ -111,8 +111,8 @@ function getLastID($table)
 function url_wa()
 {
     global $base_url;
-    return $base_url; // untuk di hosting
-    //return 'http://localhost:3000/'; // untuk di local
+    //  return $base_url; // untuk di hosting
+    return 'http://localhost:3000/'; // untuk di local
 }
 
 function api_key($username)
