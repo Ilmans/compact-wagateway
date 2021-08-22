@@ -11,7 +11,7 @@ if ($login == 0) {
 if (post("nama")) {
     $nama = post("nama");
     $nomor = post("nomor");
-    $pesan = post("pesan");
+    $pesan = utf8_encode(post("pesan"));
     $u = $_SESSION['username'];
 
 
@@ -82,7 +82,7 @@ require_once('../templates/header.php');
                             echo '<td>' . $row['id'] . '</td>';
                             echo '<td>' . $row['nama'] . '</td>';
                             echo '<td>' . $row['nomor'] . '</td>';
-                            echo '<td>' . $row['pesan'] . '</td>';
+                            echo '<td>' . utf8_decode($row['pesan']) . '</td>';
                             echo '<td><a class="btn btn-danger" href="nomor.php?act=hapus&id=' . $row['id'] . '">Hapus</a></td>';
                             echo '</tr>';
                         }
@@ -159,7 +159,7 @@ require_once('../templates/header.php');
                     <input type="text" name="nomor" required class="form-control" placeholder="08xxxxxxxx">
                     <br>
                     <label>Pesan </label>
-                    <input type="text" name="pesan" required class="form-control" placeholder="pesan">
+                    <textarea type="text" name="pesan" required class="form-control" placeholder="pesan"></textarea>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>

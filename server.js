@@ -59,7 +59,7 @@ const configs = {
 };
 // cronjob
 
-cron.schedule('5 * * * *',  function() {
+cron.schedule('* * * * *',  function() {
   console.log('cronjob berjalan')
  // console.log('ada init')
   const savedSessions = getSessionsFile();
