@@ -54,12 +54,13 @@ if (post("pesan")) {
             $pesannya = strtr($pesan, array(
                 '{nama}' => $data2['nama'],
             ));
+            $pesannya2 = base64_encode($pesannya);
             if ($media == null) {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `jadwal`, `make_by`)
-              VALUES('$sender','$n', '$pesannya', '$jadwal','$username')");
+              VALUES('$sender','$n', '$pesannya2', '$jadwal','$username')");
             } else {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `media`, `jadwal`, `make_by`)
-              VALUES('$sender','$n', '$pesannya', '$media', '$jadwal', '$username')");
+              VALUES('$sender','$n', '$pesannya2', '$media', '$jadwal', '$username')");
             }
         }
         // var_dump($n); die;
@@ -71,13 +72,14 @@ if (post("pesan")) {
             $pesannya = strtr($pesan, array(
                 '{nama}' => $data['nama'],
             ));
+            $pesannya2 = base64_encode($pesannya);
             $n = $data['nomor'];
             if ($media == null) {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `jadwal`, `make_by`)
-            VALUES('$sender','$n', '$pesannya', '$jadwal','$username')");
+            VALUES('$sender','$n', '$pesannya2', '$jadwal','$username')");
             } else {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `media`, `jadwal`, `make_by`)
-            VALUES('$sender','$n', '$pesannya', '$media', '$jadwal', '$username')");
+            VALUES('$sender','$n', '$pesannya2', '$media', '$jadwal', '$username')");
             }
             // var_dump($q);
         }
@@ -143,12 +145,13 @@ if (post("pesan2")) {
             $pesannya = strtr($data2['pesan'], array(
                 '{nama}' => $data2['nama'],
             ));
+            $pesannya2 = base64_encode($pesannya);
             if ($media == null) {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `jadwal`, `make_by`)
-              VALUES('$sender','$n', '$pesannya', '$jadwal','$username')");
+              VALUES('$sender','$n', '$pesannya2', '$jadwal','$username')");
             } else {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `media`, `jadwal`, `make_by`)
-              VALUES('$sender','$n', '$pesannya', '$media', '$jadwal', '$username')");
+              VALUES('$sender','$n', '$pesannya2', '$media', '$jadwal', '$username')");
             }
         }
     } else {
@@ -158,13 +161,14 @@ if (post("pesan2")) {
             $pesannya = strtr($data['pesan'], array(
                 '{nama}' => $data['nama'],
             ));
+            $pesannya2 = base64_encode($pesannya);
             $n = $data['nomor'];
             if ($media == null) {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `jadwal`, `make_by`)
-            VALUES('$sender','$n', '$pesannya', '$jadwal','$username')");
+            VALUES('$sender','$n', '$pesannya2', '$jadwal','$username')");
             } else {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `media`, `jadwal`, `make_by`)
-            VALUES('$sender','$n', '$pesannya', '$media', '$jadwal', '$username')");
+            VALUES('$sender','$n', '$pesannya2', '$media', '$jadwal', '$username')");
             }
             // var_dump($q);
         }
@@ -231,7 +235,7 @@ require_once('../templates/header.php');
                             echo '<tr>';
                             echo '<td>' . $row['sender'] . '</td>';
                             echo '<td>' . $row['nomor'] . '</td>';
-                            echo '<td>' . $row['pesan'] . '</td>';
+                            echo '<td>' . base64_decode($row['pesan'])  . '</td>';
                             echo '<td>' . $row['media'] . '</td>';
                             echo '<td>' . $row['jadwal'] . '</td>';
                             if ($row['status'] == "TERKIRIM") {
