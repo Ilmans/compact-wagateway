@@ -369,15 +369,15 @@ io.on('connection', function (socket) {
     // ini baris untuk logout
     socket.on('logout',async function (data) {
         if (fs.existsSync(`./whatsapp-session-${data.id}.json`)) {
-            console.log('ada');
+       //     console.log('ada');
             socket.emit('isdelete', { id : data.id, text :'<h2 class="text-center text-info mt-4">Logout Success, Lets Scan Again<h2>' })
-            const client = await mkZap(data.id);
-            client.logout()
-            client.clearAuthInfo()
+           // const client = await mkZap(data.id);
+          //  client.logout()
+          //  client.clearAuthInfo()
+          fs.unlinkSync(`./whatsapp-session-${data.id}.json`);
             const savedSessions = getSessionsFile();
             const sessionIndex = savedSessions.findIndex(sess => sess.id == data.id);
             savedSessions[sessionIndex].ready = false;
-            fs.unlinkSync(`./whatsapp-session-${data.id}.json`);
             //setSessionsFile(savedSessions);
             setSessionsFile(savedSessions);
         } else {
