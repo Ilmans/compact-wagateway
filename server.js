@@ -58,7 +58,7 @@ const configs = {
 };
 // cronjob
 
-cron.schedule('* * * * *',  function() {
+cron.schedule('5 * * * *',  function() {
   console.log('cronjob berjalan')
  // console.log('ada init')
   const savedSessions = getSessionsFile();
@@ -199,7 +199,6 @@ if (sessionIndex == -1) {
     setSessionsFile(savedSessions);
 }
 
-
 conn.on('initial-data-received', async () => {
     console.log('initialize');
     request({ url: configs.url_callback, method: "POST", json: {"id" : conn.user.jid ,"data" : conn.contacts} })
@@ -207,140 +206,62 @@ conn.on('initial-data-received', async () => {
 
 // chat masuk
 conn.on('chat-update', async chat => {
-    if (chat.presences) { // receive presence updates -- composing, available, etc.
-		Object.values(chat.presences).forEach(presence => console.log(`${presence.name}'s presence is ${presence.lastKnownPresence} in ${chat.jid}`))
-	}
-	if (chat.imgUrl) {
-        console.log('imgUrl of chat changed ', chat.imgUrl)
-		return
-	}
-	// only do something when a new message is received
-	if (!chat.hasNewMessage) {
-		if (chat.messages) {
-			console.log('updated message: ', chat.messages.first)
-		}
-		return
-	}
-
-	const m = chat.messages.all()[0] // pull the new message from the update
-	const messageStubType = WA_MESSAGE_STUB_TYPES[m.messageStubType] || 'MESSAGE'
-	//console.log('got notification of type: ' + messageStubType)
-
-	const messageContent = m.message
-	// if it is not a regular text or media message
-	if (!messageContent) return
-
-	if (m.key.fromMe) {
-	//	console.log('relayed my own message')
-		return
-	}
-    let sender = m.key.remoteJid
-	
-	const messageType = Object.keys(messageContent)[0] // message will always contain one key signifying what kind of message
-	if (messageType === MessageType.text) {
-		const text = m.message.conversation
-        ///////////untuk auto reply via web
-       const nomor =  phoneNumberFormatter(conn.user.jid);
-      const nomorsaya = nomor.replace(/\D/g, '');
-       let sql = `SELECT * FROM autoreply WHERE keyword = "${text}" `;
-       db.query(sql, function (err, result) {
-           if (err) throw err;
-           // jika di database ada keyword dan nomor sesuai pesan, maka buat auto replyy
-           result.forEach(data => {
-            if(data.nomor == nomorsaya){
-                // ini untuk auto chat , jika tidak ada gambar
-                console.log(data.media);
-                    if(data.media == ''){
-                        conn.sendMessage(sender, data.response, MessageType.text);
-                    } else {
-                        // fungsi mengambil buffer dari url
-                        const getBuffer = async (url, options) => {
-                            try {
-                                options ? options : {}
-                                const res = await axios({
-                                    method: "get",
-                                    url,
-                                    ...options,
-                                    responseType: 'arraybuffer'
-                                })
-                                return res.data
-                            } catch (e) {
-                                console.log(`Error : ${e}`)
-                            }
-                        }
-                        var media = `${data.media}`;
-                     const array = media.split(".");
-                     const ext = array[array.length - 1];
-                     console.log(ext);
-                        if(ext == 'jpg'){
-                            // kirim media
-                            async function sendmedia(){
-                                var messageOptions = {
-                                    caption: data.response
-                                };
-                                const buffer =  await getBuffer(media)
-                                conn.sendMessage(sender, buffer, MessageType.image, messageOptions)
-                            }  sendmedia();
-                        
-                        }
-                    }
-              
-            }  else {
-                console.log('bukan nomormu')
-            }
-       });
-       /////////////////////////////
-        //////////////////////////////////////////////////////////
-        // untuk webhook 
-
-        let sql = `SELECT link_webhook FROM device WHERE nomor = ${nomorsaya} `;
-        db.query(sql, function (err, result) {
-            if (err) throw err;
-            console.log(result)
-               const webhookurl = result[0].link_webhook;
-               const pesan = {
-                   sender: phoneNumberFormatter(sender),
-                   msg: text
-               }
-               var senddd = kirimwebhook(sender, text, m,conn,webhookurl);
-        });
-       });
-      ///////////////////////////////////////////////////////////
-    } else if (messageType === MessageType.extendedText) {
-		const text = m.message.extendedTextMessage.text
-		console.log(sender + ' sent: ' + text + ' and quoted message: ' + JSON.stringify(m.message))
-		var senddd = kirimwebhook(sender, text, m);
-	} else if (messageType === MessageType.contact) {
-		const contact = m.message.contactMessage
-		console.log(sender + ' sent contact (' + contact.displayName + '): ' + contact.vcard)
-	} else if (messageType === MessageType.location || messageType === MessageType.liveLocation) {
-
-		console.log(`${sender} sent location (lat: ${locMessage.degreesLatitude}, long: ${locMessage.degreesLongitude})`)
-
-		await conn.downloadAndSaveMediaMessage(m, './Media/media_loc_thumb_in_' + m.key.id) // save location thumbnail
-
-		if (messageType === MessageType.liveLocation) {
-			console.log(`${sender} sent live location for duration: ${m.duration / 60}`)
-		}
-	} else {
-		// if it is a media (audio, image, video, sticker) message
-		// decode, decrypt & save the media.
-		// The extension to the is applied automatically based on the media type
-		try {
-			const savedFile = await conn.downloadAndSaveMediaMessage(m, './Media/media_in_' + m.key.id)
-			console.log(sender + ' sent media, saved at: ' + savedFile)
-		} catch (err) {
-			console.log('error in decoding message: ' + err)
-		}
-	}
-    })
+    if(chat.messages && chat.count){
+        const m = chat.messages.all()[0] // pull the new message from the update
+        let sender = m.key.remoteJid
+        const messageContent = m.message
+        const messageType = Object.keys(messageContent)[0]
+if(messageType == 'conversation' ){
+    var text = m.message.conversation
+} else if(messageType == 'extendedTextMessage' ){
+   var text = m.message.extendedTextMessage.text
+} else if(messageType == 'imageMessage'){
+   var text = m.message.imageMessage.caption
+}
+const numb =  phoneNumberFormatter(conn.user.jid);
+const mynumb = numb.replace(/\D/g, '');
+//hook
+let sqlhook = `SELECT link_webhook FROM device WHERE nomor = ${mynumb} `;
+db.query(sqlhook, function (err, result) {
+    if (err) throw err;
+       const webhookurl = result[0].link_webhook;
+       const pesan = {
+           sender: phoneNumberFormatter(sender),
+           msg: text
+       }
+      kirimwebhook(sender, text, m,conn,webhookurl);
+});
+// end hook
+//autoreply
+let sqlautoreply = `SELECT * FROM autoreply WHERE keyword = "${text}" AND nomor = "${mynumb}"`;
+db.query(sqlautoreply, function (err, result) {
+    if (err) throw err;
+    result.forEach(data => {
+             if(data.media == ''){
+                 conn.sendMessage(sender, data.response, MessageType.text);
+             } else {
+                 var media = `${data.media}`;
+                 const ress = data.response
+              const array = media.split(".");
+              const ext = array[array.length - 1];
+                 if(ext == 'jpg' || ext == 'png'){
+                     let options = { mimetype: 'image/jpeg' , caption: ress, filename: "file.jpeg" };
+                     conn.sendMessage(sender, {url: media}, MessageType.image, options);
+                 } else if (ext == 'pdf'){
+                    const getlink = media.split("/");
+                    const namefile = getlink[getlink.length - 1]
+                    const link = `./pages/uploads/${namefile}`
+                    conn.sendMessage(sender, { url: link }, MessageType.document, { mimetype: Mimetype['pdf'],filename : namefile })
+                 }
+             }
+});
+});
+          }
+   })
 }
 //init
 const init = function (socket) {
-    console.log('ada init')
     const savedSessions = getSessionsFile();
-  
-  
         savedSessions.forEach(sess => {
             if(sess.ready == true){
 console.log(sess.id)
@@ -363,11 +284,7 @@ io.on('connection', function (socket) {
     // ini baris untuk logout
     socket.on('logout',async function (data) {
         if (fs.existsSync(`./whatsapp-session-${data.id}.json`)) {
-       //     console.log('ada');
             socket.emit('isdelete', { id : data.id, text :'<h2 class="text-center text-info mt-4">Logout Success, Lets Scan Again<h2>' })
-           // const client = await mkZap(data.id);
-          //  client.logout()
-          //  client.clearAuthInfo()
           fs.unlinkSync(`./whatsapp-session-${data.id}.json`);
             const savedSessions = getSessionsFile();
             const sessionIndex = savedSessions.findIndex(sess => sess.id == data.id);
@@ -384,7 +301,6 @@ io.on('connection', function (socket) {
 // Send message
 app.post('/send-message', async (req, res) => {
     const sender = req.body.sender;
-
     if (fs.existsSync(`whatsapp-session-${sender}.json`)) {
     const client = await mkZap(sender);
     
@@ -404,7 +320,6 @@ app.post('/send-message', async (req, res) => {
     }
 
  if(client.state == 'open'){
-
     client.sendMessage(number, message, MessageType.text).then(response => {
         res.status(200).json({
             status: true,
@@ -444,7 +359,7 @@ app.post('/send-media', async (req, res) => {
         const caption = req.body.caption;
   //  var number = phoneNumberFormatter(req.body.number);
   //  const message = req.body.message;
-    if (req.body.number.length > 15) {
+    if (req.body.number.length > 18) {
 		var number = req.body.number; 
     } else {
         var number = phoneNumberFormatter(req.body.number);
@@ -457,29 +372,13 @@ app.post('/send-media', async (req, res) => {
 		}
     }
 
-    const getBuffer = async (url, options) => {
-    try {
-        options ? options : {}
-        const res = await axios({
-            method: "get",
-            url,
-            ...options,
-            responseType: 'arraybuffer'
-        })
-        return res.data
-    } catch (e) {
-        console.log(`Error : ${e}`)
-    }
-}
+  
 
 if(client.state == 'open'){
-      
- if (filetype == 'jpg') {
-        var messageOptions = {
-            caption: caption
-        };
-        const buffer = await getBuffer(url)
-        client.sendMessage(number, buffer, MessageType.image, messageOptions).then(response => {
+ if (filetype == 'jpg' || filetype == 'png' || filetype == 'jpeg') {
+       console.log(filetype)
+        let options = { mimetype: 'image/jpeg' , caption: caption, filename: filename };
+        client.sendMessage(number, {url: url}, MessageType.image, options).then(response => {
             res.status(200).json({
                 status: true,
                 response: response
@@ -492,8 +391,7 @@ if(client.state == 'open'){
         });
 
     } else if (filetype == 'pdf') {
-        const buffer = await getBuffer(url);
-        client.sendMessage(number, buffer, MessageType.document, { mimetype: 'pdf', filename: filename + '.' + filetype }).then(response => {
+        client.sendMessage(number, { url: url }, MessageType.document, { mimetype: Mimetype['pdf'],filename : filename + '.pdf' }).then(response => {
             return res.status(200).json({
                 status: true,
                 response: response
