@@ -62,7 +62,7 @@ if ($a && $b && $c && $file) {
             if ($i >= $a) {
                 $nama = $elt[$b];
                 $nomor = $elt[$c];
-                $pesan = $elt[$d];
+                $pesan = utf8_encode($elt[$d]);
                 $u = $_SESSION['username'];
 
 

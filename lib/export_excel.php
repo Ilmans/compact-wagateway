@@ -37,9 +37,7 @@
     header("Content-Disposition: attachment; filename=Data Nomor.xls");
     ?>
 
-    <center>
-        <h1>Export Data Ke Excel Dengan PHP <br /> www.m-pedia.my.id</h1>
-    </center>
+
 
     <table border="1">
         <tr>
@@ -59,7 +57,7 @@
             <tr>
                 <td><?php echo $d['nama']; ?></td>
                 <td><?php echo $d['nomor']; ?></td>
-                <td><?php echo $d['pesan']; ?></td>
+                <td><?php echo utf8_decode($d['pesan']); ?></td>
             </tr>
         <?php
         }

@@ -16,7 +16,6 @@ var qrcode = require('qrcode');
 const fs = require("fs");
 const { body, validationResult } = require('express-validator');
 const express = require('express');
-const axios = require("axios");
 const app = express();
 const server = http.createServer(app);
 const { Server } = require("socket.io");
@@ -269,10 +268,7 @@ conn.on('chat-update', async chat => {
                                 console.log(`Error : ${e}`)
                             }
                         }
-                        //////
-
                         var media = `${data.media}`;
-                       
                      const array = media.split(".");
                      const ext = array[array.length - 1];
                      console.log(ext);
@@ -283,10 +279,8 @@ conn.on('chat-update', async chat => {
                                     caption: data.response
                                 };
                                 const buffer =  await getBuffer(media)
-            
                                 conn.sendMessage(sender, buffer, MessageType.image, messageOptions)
-                            }
-                            sendmedia();
+                            }  sendmedia();
                         
                         }
                     }
