@@ -373,7 +373,6 @@ app.post('/send-media', async (req, res) => {
     }
 
   
-
 if(client.state == 'open'){
  if (filetype == 'jpg' || filetype == 'png' || filetype == 'jpeg') {
        console.log(filetype)

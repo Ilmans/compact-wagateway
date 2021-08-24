@@ -17,7 +17,7 @@ if (get("act") == "hapus") {
     redirect("auto_reply.php");
 }
 
-if(post("nomor")){
+if (post("nomor")) {
     $nomor = post("nomor");
     $keyword = post("keyword");
     $respon = post("response");
@@ -61,9 +61,9 @@ if(post("nomor")){
         $media = null;
     }
 
-$u = $_SESSION['username'];
-    $cek = mysqli_query($koneksi,"SELECT * FROM autoreply WHERE nomor = '$nomor' AND keyword = '$keyword'");
-    if(mysqli_num_rows($cek) > 0){
+    $u = $_SESSION['username'];
+    $cek = mysqli_query($koneksi, "SELECT * FROM autoreply WHERE nomor = '$nomor' AND keyword = '$keyword'");
+    if (mysqli_num_rows($cek) > 0) {
         toastr_set("error", "Nomor dengan keyword tersebut sudah ada");
     } else {
         $q = mysqli_query($koneksi, "INSERT INTO autoreply VALUES ('','$keyword','$respon','$media','$nomor','$u')");
@@ -102,19 +102,19 @@ require_once('../templates/header.php');
                     <tbody>
                         <?php
                         $username = $_SESSION['username'];
-                                        $q = mysqli_query($koneksi, "SELECT * FROM autoreply WHERE make_by = '$username'");
+                        $q = mysqli_query($koneksi, "SELECT * FROM autoreply WHERE make_by = '$username'");
 
-                                        while ($row = mysqli_fetch_assoc($q)) {
-                                            echo '<tr>';
-                                            echo '<td>' . $row['nomor'] . '</td>';
-                                            echo '<td>' . $row['keyword'] . '</td>';
-                                            echo '<td>' . $row['response'] . '</td>';
-                                            echo '<td>' . $row['media'] . '</td>';
-                                            echo '<td><a class="btn btn-danger" href="auto_reply.php?act=hapus&id=' . $row['id'] . '">Hapus</a></td>';
-                                            echo '</tr>';
-                                        }
+                        while ($row = mysqli_fetch_assoc($q)) {
+                            echo '<tr>';
+                            echo '<td>' . $row['nomor'] . '</td>';
+                            echo '<td>' . $row['keyword'] . '</td>';
+                            echo '<td>' . $row['response'] . '</td>';
+                            echo '<td>' . $row['media'] . '</td>';
+                            echo '<td><a class="btn btn-danger" href="auto_reply.php?act=hapus&id=' . $row['id'] . '">Hapus</a></td>';
+                            echo '</tr>';
+                        }
 
-                                        ?>
+                        ?>
                     </tbody>
                 </table>
             </div>
@@ -149,8 +149,7 @@ require_once('../templates/header.php');
 </a>
 
 <!-- Logout Modal-->
-<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -162,15 +161,14 @@ require_once('../templates/header.php');
             <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
             <div class="modal-footer">
                 <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                <a class="btn btn-primary" href="<?= $base_url;?>auth/logout.php">Logout</a>
+                <a class="btn btn-primary" href="<?= $base_url; ?>auth/logout.php">Logout</a>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -181,26 +179,26 @@ require_once('../templates/header.php');
             </div>
             <div class="modal-body">
                 <form action="" method="POST" enctype="multipart/form-data">
-                <label for="">Nomor</label>
-                <select class="form-control" name="nomor" style="width: 100%">
-                            <?php
-                                $u = $_SESSION['username'];
-                                $q = mysqli_query($koneksi, "SELECT * FROM device WHERE pemilik='$u'");
-                            while ($row = mysqli_fetch_assoc($q)) {
-                                echo '<option value="' . $row['nomor'] . '">' . $row['nomor'] . '</option>';
-                            }
-                            ?>
-                        </select>
+                    <label for="">Nomor</label>
+                    <select class="form-control" name="nomor" style="width: 100%">
+                        <?php
+                        $u = $_SESSION['username'];
+                        $q = mysqli_query($koneksi, "SELECT * FROM device WHERE pemilik='$u'");
+                        while ($row = mysqli_fetch_assoc($q)) {
+                            echo '<option value="' . $row['nomor'] . '">' . $row['nomor'] . '</option>';
+                        }
+                        ?>
+                    </select>
                     <label> Keyword </label>
                     <input type="text" name="keyword" required class="form-control">
                     <br>
                     <label> Media </label>
-                        <input type="file" name="media" class="form-control">
-                    <p class="text-small text-danger">*support jpg only 
+                    <input type="file" name="media" class="form-control">
+                    <p class="text-small text-danger">*jpg/png/pdf</p>
                     <label> Response </label>
                     <textarea name="response" class="form-control" required></textarea>
                     <br>
-                  
+
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -225,19 +223,17 @@ require_once('../templates/header.php');
 <script src="<?= $base_url; ?>vendor/datatables/jquery.dataTables.min.js"></script>
 <script src="<?= $base_url; ?>vendor/datatables/dataTables.bootstrap4.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
-    <script>
-        $(document).ready(function() {
-            $('.js-example-basic-multiple').select2({
-                dropdownAutoWidth: true
-            });
+<script>
+    $(document).ready(function() {
+        $('.js-example-basic-multiple').select2({
+            dropdownAutoWidth: true
         });
-    </script>
+    });
+</script>
 <!-- Page level custom scripts -->
 <script src="<?= $base_url; ?>js/demo/datatables-demo.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
-    integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
-    crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js" integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw==" crossorigin="anonymous"></script>
 <script>
     <?php
 

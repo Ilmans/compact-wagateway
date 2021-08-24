@@ -76,3 +76,30 @@
 [2021-08-24 11:26:46]
 {"from":"62822988596711625981798@c.us","message":"bismillah"}
 
+[2021-08-24 11:37:14]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 11:37:38]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 11:38:14]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 11:42:22]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 11:43:41]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 11:43:44]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 12:47:31]
+{"from":"6282298859671@c.us","message":"bismillah"}
+
+[2021-08-24 12:47:39]
+{"from":"6282298859671@c.us","message":"alhamdulillah"}
+
+[2021-08-24 12:47:43]
+{"from":"6282298859671@c.us","message":"assalamualaikum"}
+
