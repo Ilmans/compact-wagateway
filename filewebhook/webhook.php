@@ -9,10 +9,10 @@ $message = $data['message']; // ini menangkap pesan masuk
 $from = $data['from']; // ini menangkap nomor pengirim pesan
 
 
-if (strtolower($message) == 'mau tanya') {
+if (strtolower($message) == 'hai') {
     $result = [
         'mode' => 'chat', // mode chat = chat biasa
-        'pesan' => 'gunakan formatnya'
+        'pesan' => 'hai juga'
     ];
 } else if (strtolower($message) == 'hallo') {
     $result = [

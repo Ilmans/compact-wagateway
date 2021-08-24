@@ -5,7 +5,7 @@ include_once("../helper/function.php");
 $count = 0;
 $now = strtotime(date("Y-m-d H:i:s"));
 $chunk = 100;
-$q = mysqli_query($koneksi, "SELECT * FROM pesan WHERE status='MENUNGGU JADWAL' ORDER BY id ASC LIMIT 100 ");
+$q = mysqli_query($koneksi, "SELECT * FROM pesan WHERE status='MENUNGGU JADWAL' ORDER BY id ASC LIMIT 50 ");
 $i = 0;
 while ($data = $q->fetch_assoc()) {
     $jadwal = strtotime($data['jadwal']);
@@ -16,7 +16,7 @@ while ($data = $q->fetch_assoc()) {
         $pesan = utf8_decode($data['pesan']);
 
         if ($data['media'] == null) {
-            $send = sendMsg($nomor, $pesan, $sender);
+            $send = sendMSG($nomor, $pesan, $sender);
             if ($send['status'] == "true") {
                 $i++;
                 $this_id = $data['id'];

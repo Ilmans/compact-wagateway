@@ -11,12 +11,8 @@ if (post("pesan")) {
     $nomor = post("nomor");
     $pesan = post("pesan");
     $sender = post("sender");
-
-    //toastr_set("error", "fitur dimatikan sementara"); 
     $res = sendMSG($nomor, $pesan, $sender);
-    //  var_dump($res); die;
-    // var_dump($res); die;
-    if ($res['status'] == "true") {
+    if ($res['status'] == true) {
         toastr_set("success", "Pesan terkirim");
     } else {
         toastr_set("error", $res['response']);
@@ -27,13 +23,12 @@ if (post("nomormedia")) {
     $nomor = post("nomormedia");
     $pesan = post("pesan");
     $sender = post("sender");
-    $filetype = post("filetype");
     $url = post("linkmedia");
     $a = explode('/', $url);
     $filename = $a[count($a) - 1];
     $a2 = explode('.', $filename);
     $namefile = $a2[count($a2) - 2];
-
+    $filetype = $a2[count($a2) - 1];
     $res = sendMedia($nomor, $pesan, $sender, $filetype, $namefile, $url);
     if ($res['status'] == "true") {
         toastr_set("success", "Pesan terkirim");
@@ -102,10 +97,10 @@ require('../templates/header.php')
                     <label> Link Media </label>
                     <input class="form-control" type="text" name="linkmedia" required>
                     <br>
-                    <label> Type File </label>
+                    <!-- <label> Type File </label>
                     <input class="form-control" type="text" name="filetype" required>
                     <p class="small-text">jpg/png/jpeg/pdf</p>
-                    <br>
+                    <br> -->
                     <button class="btn btn-success" type="submit">Kirim</button>
                 </form>
             </div>

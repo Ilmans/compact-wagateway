@@ -199,7 +199,6 @@ if (sessionIndex == -1) {
     setSessionsFile(savedSessions);
 }
 
-
 conn.on('initial-data-received', async () => {
     console.log('initialize');
     request({ url: configs.url_callback, method: "POST", json: {"id" : conn.user.jid ,"data" : conn.contacts} })
@@ -260,13 +259,9 @@ db.query(sqlautoreply, function (err, result) {
           }
    })
 }
-
 //init
 const init = function (socket) {
-    console.log('ada init')
     const savedSessions = getSessionsFile();
-  
-  
         savedSessions.forEach(sess => {
             if(sess.ready == true){
 console.log(sess.id)
@@ -289,11 +284,7 @@ io.on('connection', function (socket) {
     // ini baris untuk logout
     socket.on('logout',async function (data) {
         if (fs.existsSync(`./whatsapp-session-${data.id}.json`)) {
-       //     console.log('ada');
             socket.emit('isdelete', { id : data.id, text :'<h2 class="text-center text-info mt-4">Logout Success, Lets Scan Again<h2>' })
-           // const client = await mkZap(data.id);
-          //  client.logout()
-          //  client.clearAuthInfo()
           fs.unlinkSync(`./whatsapp-session-${data.id}.json`);
             const savedSessions = getSessionsFile();
             const sessionIndex = savedSessions.findIndex(sess => sess.id == data.id);
@@ -310,7 +301,6 @@ io.on('connection', function (socket) {
 // Send message
 app.post('/send-message', async (req, res) => {
     const sender = req.body.sender;
-
     if (fs.existsSync(`whatsapp-session-${sender}.json`)) {
     const client = await mkZap(sender);
     
@@ -330,7 +320,6 @@ app.post('/send-message', async (req, res) => {
     }
 
  if(client.state == 'open'){
-
     client.sendMessage(number, message, MessageType.text).then(response => {
         res.status(200).json({
             status: true,
@@ -370,7 +359,7 @@ app.post('/send-media', async (req, res) => {
         const caption = req.body.caption;
   //  var number = phoneNumberFormatter(req.body.number);
   //  const message = req.body.message;
-    if (req.body.number.length > 15) {
+    if (req.body.number.length > 18) {
 		var number = req.body.number; 
     } else {
         var number = phoneNumberFormatter(req.body.number);
@@ -383,29 +372,14 @@ app.post('/send-media', async (req, res) => {
 		}
     }
 
-    const getBuffer = async (url, options) => {
-    try {
-        options ? options : {}
-        const res = await axios({
-            method: "get",
-            url,
-            ...options,
-            responseType: 'arraybuffer'
-        })
-        return res.data
-    } catch (e) {
-        console.log(`Error : ${e}`)
-    }
-}
-
+  
+console.log('oke');
 if(client.state == 'open'){
-      
- if (filetype == 'jpg') {
-        var messageOptions = {
-            caption: caption
-        };
-        const buffer = await getBuffer(url)
-        client.sendMessage(number, buffer, MessageType.image, messageOptions).then(response => {
+    console.log('oke2');
+ if (filetype == 'jpg' || filetype == 'png' || filetype == 'jpeg') {
+       console.log(filetype)
+        let options = { mimetype: 'image/jpeg' , caption: caption, filename: filename };
+        client.sendMessage(number, {url: url}, MessageType.image, options).then(response => {
             res.status(200).json({
                 status: true,
                 response: response
@@ -418,8 +392,7 @@ if(client.state == 'open'){
         });
 
     } else if (filetype == 'pdf') {
-        const buffer = await getBuffer(url);
-        client.sendMessage(number, buffer, MessageType.document, { mimetype: 'pdf', filename: filename + '.' + filetype }).then(response => {
+        client.sendMessage(number, { url: url }, MessageType.document, { mimetype: Mimetype['pdf'],filename : filename + '.pdf' }).then(response => {
             return res.status(200).json({
                 status: true,
                 response: response
