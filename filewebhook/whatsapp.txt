@@ -115,3 +115,21 @@ null
 [2021-07-14 00:34:53]
 {"from":"6282298859671@c.us","message":"gambar"}
 
+[2021-08-24 11:37:14]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 11:37:38]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 11:38:14]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 11:42:22]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 11:43:41]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
+[2021-08-24 11:43:44]
+{"from":"6282298859671@c.us","message":"subhanallah"}
+
