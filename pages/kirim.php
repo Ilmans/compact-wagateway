@@ -21,7 +21,12 @@ if (post("pesan")) {
         // Rename the uploaded file
         $uploadName = $_FILES['media']['name'];
         $ext = strtolower(substr($uploadName, strripos($uploadName, '.') + 1));
-
+        $size = $_FILES['media']['size'];
+        if ($size > 1000000) {
+            toastr_set("error", "Maximal 1 mb");
+            redirect("kirim.php");
+            exit;
+        }
         $allow = ['pdf', 'jpg'];
         if (in_array($ext, $allow)) {
             if ($ext == "pdf") {
@@ -104,7 +109,12 @@ if (post("pesan2")) {
         // Rename the uploaded file
         $uploadName = $_FILES['media']['name'];
         $ext = strtolower(substr($uploadName, strripos($uploadName, '.') + 1));
-
+        $size = $_FILES['media']['size'];
+        if ($size > 1000000) {
+            toastr_set("error", "maximal 1 mb");
+            redirect("kirim.php");
+            exit;
+        }
         $allow = ['pdf', 'jpg'];
         if (in_array($ext, $allow)) {
             if ($ext == "png") {

@@ -27,6 +27,12 @@ if (post("nomor")) {
             throw new \Exception('Error on upload: Invalid file definition');
         }
 
+
+        if ($size > 1000000) {
+            toastr_set("error", "Maximal 1mb");
+            redirect("auto_reply.php");
+            exit;
+        }
         // Rename the uploaded file
         $uploadName = $_FILES['media']['name'];
         $ext = strtolower(substr($uploadName, strripos($uploadName, '.') + 1));
@@ -50,7 +56,7 @@ if (post("nomor")) {
             }
         } else {
             toastr_set("error", "Format png, jpg, pdf only");
-            redirect("kirim.php");
+            redirect("auto_reply.php");
             exit;
         }
 

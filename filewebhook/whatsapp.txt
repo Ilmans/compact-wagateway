@@ -103,3 +103,9 @@
 [2021-08-24 12:47:43]
 {"from":"6282298859671@c.us","message":"assalamualaikum"}
 
+[2021-08-24 14:06:54]
+{"from":"6282298859671@c.us","message":"bismillah"}
+
+[2021-08-24 14:07:05]
+{"from":"6282298859671@c.us","message":"bismillah"}
+

@@ -96,6 +96,8 @@ require('../templates/header.php')
                     <br>
                     <label> Link Media </label>
                     <input class="form-control" type="text" name="linkmedia" required>
+                    <p class="small-text">jpg/png/jpeg/pdf</p>
+                    <p class="small-text">support png,jpg dan pdf</p>
                     <br>
                     <!-- <label> Type File </label>
                     <input class="form-control" type="text" name="filetype" required>

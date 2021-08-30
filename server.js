@@ -374,7 +374,7 @@ app.post('/send-media', async (req, res) => {
 
   
 if(client.state == 'open'){
- if (filetype == 'jpg' || filetype == 'png' || filetype == 'jpeg') {
+ if (filetype == 'jpg' || filetype == 'png') {
        console.log(filetype)
         let options = { mimetype: 'image/jpeg' , caption: caption, filename: filename };
         client.sendMessage(number, {url: url}, MessageType.image, options).then(response => {

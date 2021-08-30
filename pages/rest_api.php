@@ -74,7 +74,7 @@ curl_setopt_array(<span style="color: #906030">$curl</span>, <span style="color:
     <span style="background-color: #fff0f0">&#39;sender&#39;</span>  <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&#39;nomor sender (Pastikan sudah scan)&#39;</span>,
     <span style="background-color: #fff0f0">&#39;number&#39;</span>  <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&#39;nomor tujuan kirim pesan&#39;</span>,
     <span style="background-color: #fff0f0">&#39;message&#39;</span> <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&#39;caption ( isi jika kirim gambar)&#39;</span>,
-    <span style="background-color: #fff0f0">&#39;filetype&#39;</span> <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&#39;jpg/pdf&#39;</span>,
+    <!-- <span style="background-color: #fff0f0">&#39;filetype&#39;</span> <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&#39;jpg/pdf&#39;</span>, -->
     <span style="background-color: #fff0f0">&#39;url&#39;</span> <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&#39;Link gambar/pdf&#39;</span>
 ];
 
