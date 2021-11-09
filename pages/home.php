@@ -195,7 +195,7 @@ require_once('../templates/header.php');
 <footer class="sticky-footer bg-white">
     <div class="container my-auto">
         <div class="copyright text-center my-auto">
-            <span>Copyright &copy; <a href="https://web.facebook.com/menz.pedia.96/">mnzcreate</a></span>
+            <span>Copyright &copy; <a href="https://m-pedia.id">M pedia</a></span>
 
         </div>
     </div>
@@ -324,15 +324,15 @@ require_once('../templates/header.php');
     toastr_show();
     ?>
     // ini socket untuk di hosting
-    var socket = io();
+    // var socket = io();
 
     // ini socket untuk di localhost
-    // var socket = io('http://localhost:3000', {
-    //     transports: ['websocket',
-    //         'polling',
-    //         'flashsocket'
-    //     ]
-    // });
+    var socket = io('http://localhost:3000', {
+        transports: ['websocket',
+            'polling',
+            'flashsocket'
+        ]
+    });
 
     function scanqr(nomor) {
         $('.areascanqr').html(`

@@ -24,7 +24,7 @@ if (strtolower($message) == 'hai') {
         'mode' => 'picture', // type picture = kirim pesan gambar
         'data' => [
             'caption' => 'webhook picture',
-            'url' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ2Ox4zgP799q86H56GbPMNWAdQQrfIWD-Mw&usqp=CAU'
+            'url' => 'https://seeklogo.com/images/W/whatsapp-logo-A5A7F17DC1-seeklogo.com.png'
         ]
     ];
 }

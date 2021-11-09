@@ -8,7 +8,7 @@ if ($login == 0) {
 
 if (post("pesan")) {
     $username = $_SESSION['username'];
-    $pesan = post("pesan");
+    $pesan = utf8_encode(post("pesan"));
     $sender = post("device");
     // var_dump($sender); die;
     $jadwal = date("Y-m-d H:i:s", strtotime(post("tgl") . " " . post("jam")));
@@ -282,7 +282,7 @@ require_once('../templates/header.php');
 <footer class="sticky-footer bg-white">
     <div class="container my-auto">
         <div class="copyright text-center my-auto">
-            <span>Copyright &copy; <a href="https://web.facebook.com/menz.pedia.96/">mnzcreate</a></span>
+            <span>Copyright &copy; <a href="https://m-pedia.id">M pedia</a></span>
         </div>
     </div>
 </footer>
@@ -349,6 +349,7 @@ require_once('../templates/header.php');
                     <br>
                     <label> Media </label>
                     <input type="file" name="media" class="form-control">
+                    <p class="text-small text-danger">Maximal 1mb </p>
                     <br>
                     <label> Tanggal Pengiriman * </label>
                     <input type="date" name="tgl" required class="form-control">
@@ -413,6 +414,7 @@ require_once('../templates/header.php');
                     <input type="hidden" name="pesan2" value="yo">
                     <label> Media </label>
                     <input type="file" name="media" class="form-control">
+                    <p class="text-small text-danger">Maximal 1mb </p>
                     <br>
                     <label> Tanggal Pengiriman * </label>
                     <input type="date" name="tgl" required class="form-control">

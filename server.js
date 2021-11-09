@@ -1,28 +1,19 @@
 const {
     WAConnection,
     MessageType,
-    MessageOptions,
-    Presence,
     Mimetype,
-    WALocationMessage,
-    WA_MESSAGE_STUB_TYPES,
     ReconnectMode,
-    ProxyAgent,
-    waChatKey,
 } = require("@adiwajshing/baileys");
 const http = require("http");
 const https = require("https");
 var qrcode = require('qrcode');
 const fs = require("fs");
-const { body, validationResult } = require('express-validator');
 const express = require('express');
 const app = express();
 const server = http.createServer(app);
 const { Server } = require("socket.io");
-//const socketIO = require('socket.io');
 const { phoneNumberFormatter } = require('./helper/formatter');
 const io = new Server(server);
-//const io = socketIO(server);
 // koneksi database
 const mysql = require('mysql');
 const request = require('request');
@@ -41,7 +32,7 @@ const db = mysql.createConnection({
   host: 'localhost',
   user: 'root',
   password: '',
-  database: 'wav4'
+  database: 'wav4',
 });
  
 //connect ke database
@@ -56,27 +47,19 @@ const configs = {
     port: 3000, // custom port to access server
     url_callback : 'http://localhost/wagw-mpedia-v4/helper/callback.php'
 };
-// cronjob
-
-cron.schedule('5 * * * *',  function() {
-  console.log('cronjob berjalan')
- // console.log('ada init')
-  const savedSessions = getSessionsFile();
 
 
-      savedSessions.forEach(sess => {
-          if(sess.ready == true){
-console.log(sess.id)
-              createSession(sess.id);
-          }
-      }); 
-});
+
 const sessions = [];
 const SESSIONS_FILE = './whatsapp-sessions.json';
 const mkZap = async (id) => {
   
     const conn =  new WAConnection()
-     conn.version = [2,2130,9];
+    conn.version = [3, 3234, 9];
+    conn.setMaxListeners(0)
+    conn.autoReconnect = ReconnectMode.onConnectionLost;
+    conn.browserDescription = ['MPWA', 'Chrome'];
+
      await conn.loadAuthInfo(`./whatsapp-session-${id}.json`)
     if (conn.state == 'open'){
         return conn;
@@ -111,9 +94,12 @@ const getSessionsFile = function () {
 }
 const createSession = function (id) {
 
-    const conn = new WAConnection();
-    conn.version = [2, 2119, 6];
-    conn.setMaxListeners(0);
+    const conn =  new WAConnection()
+    conn.version = [3, 3234, 9];
+    conn.setMaxListeners(0)
+    conn.autoReconnect = ReconnectMode.onConnectionLost;
+    conn.browserDescription = ['MPWA', 'Chrome'];
+  
     console.log('Creating session: ' + id);
     const SESSION_FILE_PATH = `./whatsapp-session-${id}.json`;
     let sessionCfg;
@@ -139,9 +125,7 @@ conn.on('qr', (qr) => {
 });
 
 conn.connect(); 
-// conn.on('initial-data-received',function(){
-//     console.log('aaaaaaaaaaa')
-// }) 
+
 conn.on('open', (result) => {
     const session = conn.base64EncodedAuthInfo()
     fs.writeFile(SESSION_FILE_PATH, JSON.stringify(session), function (err) {
@@ -157,14 +141,19 @@ conn.on('open', (result) => {
     io.emit('authenticated',  { id: id, data : conn.user})
     const savedSessions = getSessionsFile();
     const sessionIndex = savedSessions.findIndex(sess => sess.id == id);
+    console.log(sessionIndex)
+   if (sessionIndex == -1) {
+    savedSessions.push({
+        id: id,
+        ready: true,
+    });
+} else {
     savedSessions[sessionIndex].ready = true;
-    setSessionsFile(savedSessions);
+}
+setSessionsFile(savedSessions);
     
-
 });
-// conn.on('initial-data-received',function(){
-//     console.log('sfdsf');
-// })
+
 conn.on('close', ({ reason }) => {
 	if (reason == 'invalid_session') {
     const nomors =  phoneNumberFormatter(conn.user.jid);
@@ -182,22 +171,7 @@ conn.on('close', ({ reason }) => {
 	}
 	}
 })
-// Menambahkan session ke file
-// Tambahkan client ke sessions
-sessions.push({
-    id: id,
-});
-// Menambahkan session ke file
-const savedSessions = getSessionsFile();
-const sessionIndex = savedSessions.findIndex(sess => sess.id == id);
 
-if (sessionIndex == -1) {
-    savedSessions.push({
-        id: id,
-        ready: false,
-    });
-    setSessionsFile(savedSessions);
-}
 
 conn.on('initial-data-received', async () => {
     console.log('initialize');
@@ -206,6 +180,9 @@ conn.on('initial-data-received', async () => {
 
 // chat masuk
 conn.on('chat-update', async chat => {
+    // send a buttons message!
+
+
     if(chat.messages && chat.count){
         const m = chat.messages.all()[0] // pull the new message from the update
         let sender = m.key.remoteJid
@@ -236,22 +213,22 @@ db.query(sqlhook, function (err, result) {
 let sqlautoreply = `SELECT * FROM autoreply WHERE keyword = "${text}" AND nomor = "${mynumb}"`;
 db.query(sqlautoreply, function (err, result) {
     if (err) throw err;
-    result.forEach(data => {
+    result.forEach(async data => {
              if(data.media == ''){
-                 conn.sendMessage(sender, data.response, MessageType.text);
+                await conn.sendMessage(sender, data.response, MessageType.text);
              } else {
                  var media = `${data.media}`;
                  const ress = data.response
               const array = media.split(".");
               const ext = array[array.length - 1];
                  if(ext == 'jpg' || ext == 'png'){
-                     let options = { mimetype: 'image/jpeg' , caption: ress, filename: "file.jpeg" };
-                     conn.sendMessage(sender, {url: media}, MessageType.image, options);
+                     let options = {  caption: ress };
+                     await conn.sendMessage(sender, {url: media}, MessageType.image, options);
                  } else if (ext == 'pdf'){
                     const getlink = media.split("/");
                     const namefile = getlink[getlink.length - 1]
                     const link = `./pages/uploads/${namefile}`
-                    conn.sendMessage(sender, { url: link }, MessageType.document, { mimetype: Mimetype['pdf'],filename : namefile })
+                    await conn.sendMessage(sender, { url: link }, MessageType.document, { mimetype: Mimetype['pdf'],filename : namefile })
                  }
              }
 });
@@ -261,19 +238,18 @@ db.query(sqlautoreply, function (err, result) {
 }
 //init
 const init = function (socket) {
+   // console.log('ada ini gaes')
     const savedSessions = getSessionsFile();
         savedSessions.forEach(sess => {
             if(sess.ready == true){
-console.log(sess.id)
-                createSession(sess.id);
+               createSession(sess.id);
             }
         });
   }
-  
   init();
 // koneksi socket
 io.on('connection', function (socket) {
-    init(socket);
+   init(socket);
 // membuat session
     socket.on('create-session', function (data) {
         console.log(data)
@@ -298,14 +274,63 @@ io.on('connection', function (socket) {
     // 
 });
 
-// Send message
+// cronjob
+// cronjob
+
+cron.schedule('* * * * *', function () {
+	console.log('cronjob berjalan')
+	// console.log('ada init')
+	
+		let sql = `SELECT *  FROM pesan WHERE status = 'MENUNGGU JADWAL' `;
+		var sekarang = new Date().getTime();
+		db.query(sql, function (err, result)  {
+			result.forEach(async d => {
+				const yourDate = new Date(d.jadwal)
+				const waktu = yourDate.getTime()
+                if (fs.existsSync(`whatsapp-session-${d.sender}.json`)) { 
+
+                    const client = await mkZap(d.sender);
+                    if (sekarang >= waktu) {
+                        if (d.media == null) {
+                            client.sendMessage(phoneNumberFormatter(d.nomor), d.pesan, MessageType.text).then(response => {
+                                db.query(`UPDATE pesan SET status = 'TERKIRIM' where id = ${d.id}`)
+                            }).catch(err => {
+                                db.query(`UPDATE pesan SET status = 'GAGAL' where id = ${d.id}`)
+    
+                            });
+                        } else {
+                          
+                            let filename = 'randommm.jpg';
+                            let options2 = { mimetype: 'image/jpeg', caption: d.pesan, filename: filename };
+                            client.sendMessage(phoneNumberFormatter(d.nomor), { url: d.media }, MessageType.image, options2).then(response => {
+                                db.query(`UPDATE pesan SET status = 'TERKIRIM' where id = ${d.id}`)
+                            }).catch(err => {
+                                db.query(`UPDATE pesan SET status = 'GAGAL' where id = ${d.id}`)
+    
+                            });
+                        }
+                    }
+                } else {
+                    db.query(`UPDATE pesan SET status = 'GAGAL' where id = ${d.id}`)
+                }
+
+			})
+
+		});
+	
+
+});
+
+
+// API
+// text message
 app.post('/send-message', async (req, res) => {
     const sender = req.body.sender;
     if (fs.existsSync(`whatsapp-session-${sender}.json`)) {
     const client = await mkZap(sender);
     
-   // var number = phoneNumberFormatter(req.body.number);
     const message = req.body.message;
+    console.log(message);
     if (req.body.number.length > 15) {
 		var number = req.body.number; 
     } else {
@@ -347,8 +372,7 @@ app.post('/send-message', async (req, res) => {
     }));
 }
 }); 
-
-// send media
+// media media
 app.post('/send-media', async (req, res) => {
     const sender = req.body.sender;
     if (fs.existsSync(`whatsapp-session-${sender}.json`)) {
@@ -424,7 +448,7 @@ if(client.state == 'open'){
 }
 });
 
-
+// END API
 
 //function kebutuhan webhook
 function kirimwebhook(sender, message, m ,conn,link) {
@@ -432,20 +456,6 @@ function kirimwebhook(sender, message, m ,conn,link) {
 	var webhook_response = {
 		from: phoneNumberFormatter(sender),
 		message: message
-	}
-	const getBuffer = async (url, options) => {
-		try {
-			options ? options : {}
-			const res = await axios({
-				method: "get",
-				url,
-				...options,
-				responseType: 'arraybuffer'
-			})
-			return res.data
-		} catch (e) {
-			console.log(`Error : ${e}`)
-		}
 	}
 
 	request({ url: link, method: "POST", json: webhook_response },
@@ -458,16 +468,14 @@ function kirimwebhook(sender, message, m ,conn,link) {
 				const res = response.body;
 				console.log(res);
 				if (res.mode == 'chat') {
-					conn.sendMessage(sender, res.pesan, MessageType.text)
+					await conn.sendMessage(sender, res.pesan, MessageType.text)
 				} else if (res.mode == 'reply') {
-					conn.sendMessage(sender, res.pesan, MessageType.extendedText, { quoted: m })
+					await conn.sendMessage(sender, res.pesan, MessageType.extendedText, { quoted: m })
 				} else if (res.mode == 'picture') {
-					const url = res.data.url;
-					const caption = res.data.caption;
-					var messageOptions = {};
-					const buffer = await getBuffer(url);
-					if (caption != '') messageOptions.caption = caption;
-					conn.sendMessage(sender, buffer, MessageType.image, messageOptions);
+					const media = res.data.url;
+					const ress = res.data.caption;
+                    let options = {  caption: ress };
+                   await  conn.sendMessage(sender, {url: media}, MessageType.image, options);
 				}
 			} else { console.log('error'); }
 		}

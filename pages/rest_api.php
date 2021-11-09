@@ -25,16 +25,18 @@ require_once('../templates/header.php');
 
 <!-- DataTales Example -->
 <div class="card shadow mb-4 ml-4 mr-4">
-<div class="card-body">
-<div class="code-block">
-<div class="input url"><label for="OrderLink">Your Token</label><input disabled value="<?= getSingleValDB("account", "username", "$username", "api_key") ?>" placeholder="" name="url" type="url" class="form-control" required id="url"/></div>
-<br><br>
+    <div class="card-body">
+        <div class="code-block">
+            <div class="input url"><label for="OrderLink">Your Token</label><input disabled value="<?= getSingleValDB("account", "username", "$username", "api_key") ?>" placeholder="" name="url" type="url" class="form-control" required id="url" /></div>
+            <br><br>
 
 
-<br>
+            <br>
 
-<h3>PHP API CODE Send Text Message</h3>
-<!-- HTML generated using highlightmycode --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #507090">&lt;?php</span>
+            <h3>PHP API CODE Send Text Message</h3>
+            <!-- HTML generated using highlightmycode -->
+            <div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;">
+                <pre style="margin: 0; line-height: 125%"><span style="color: #507090">&lt;?php</span>
 
 <span style="color: #906030">$data</span> <span style="color: #303030">=</span> [
     <span style="background-color: #fff0f0">&#39;api_key&#39;</span> <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&#39;api key&#39;</span>,
@@ -45,7 +47,7 @@ require_once('../templates/header.php');
 
 <span style="color: #906030">$curl</span> <span style="color: #303030">=</span> <span style="color: #007020">curl_init</span>();
 curl_setopt_array(<span style="color: #906030">$curl</span>, <span style="color: #008000; font-weight: bold">array</span>(
-  CURLOPT_URL <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&quot;<?= $base_url;?>api/send-message.php&quot;</span>,
+  CURLOPT_URL <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&quot;<?= $base_url; ?>api/send-message.php&quot;</span>,
   CURLOPT_RETURNTRANSFER <span style="color: #303030">=&gt;</span> <span style="color: #008000; font-weight: bold">true</span>,
   CURLOPT_ENCODING <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&quot;&quot;</span>,
   CURLOPT_MAXREDIRS <span style="color: #303030">=&gt;</span> <span style="color: #0000D0; font-weight: bold">10</span>,
@@ -60,14 +62,17 @@ curl_setopt_array(<span style="color: #906030">$curl</span>, <span style="color:
 
 <span style="color: #007020">curl_close</span>(<span style="color: #906030">$curl</span>);
 <span style="color: #008000; font-weight: bold">echo</span> <span style="color: #906030">$response</span>;
-</pre></div>
+</pre>
+            </div>
 
 
-<br><br>
+            <br><br>
 
 
-<h3>PHP API CODE Send Media Message</h3>
-<!-- HTML generated using highlightmycode --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #507090">&lt;?php</span>
+            <h3>PHP API CODE Send Media Message</h3>
+            <!-- HTML generated using highlightmycode -->
+            <div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;">
+                <pre style="margin: 0; line-height: 125%"><span style="color: #507090">&lt;?php</span>
 
 <span style="color: #906030">$data</span> <span style="color: #303030">=</span> [
     <span style="background-color: #fff0f0">&#39;api_key&#39;</span> <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&#39;api key mu&#39;</span>,
@@ -80,7 +85,7 @@ curl_setopt_array(<span style="color: #906030">$curl</span>, <span style="color:
 
 <span style="color: #906030">$curl</span> <span style="color: #303030">=</span> <span style="color: #007020">curl_init</span>();
 curl_setopt_array(<span style="color: #906030">$curl</span>, <span style="color: #008000; font-weight: bold">array</span>(
-  CURLOPT_URL <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&quot;<?= $base_url;?>send-media.php&quot;</span>,
+  CURLOPT_URL <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&quot;<?= $base_url; ?>send-media.php&quot;</span>,
   CURLOPT_RETURNTRANSFER <span style="color: #303030">=&gt;</span> <span style="color: #008000; font-weight: bold">true</span>,
   CURLOPT_ENCODING <span style="color: #303030">=&gt;</span> <span style="background-color: #fff0f0">&quot;&quot;</span>,
   CURLOPT_MAXREDIRS <span style="color: #303030">=&gt;</span> <span style="color: #0000D0; font-weight: bold">10</span>,
@@ -95,12 +100,15 @@ curl_setopt_array(<span style="color: #906030">$curl</span>, <span style="color:
 
 <span style="color: #007020">curl_close</span>(<span style="color: #906030">$curl</span>);
 <span style="color: #008000; font-weight: bold">echo</span> <span style="color: #906030">$response</span>;
-</pre></div>
+</pre>
+            </div>
 
-<br><br>
-<h3>PHP  CODE Webhook</h3>
+            <br><br>
+            <h3>PHP CODE Webhook</h3>
 
-<!-- HTML generated using highlightmycode --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #507090">&lt;?php</span>
+            <!-- HTML generated using highlightmycode -->
+            <div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;">
+                <pre style="margin: 0; line-height: 125%"><span style="color: #507090">&lt;?php</span>
 
 <span style="color: #808080">// ------------------------------------------------------------------//</span>
 <span style="color: #007020">header</span>(<span style="background-color: #fff0f0">&#39;content-type: application/json&#39;</span>);
@@ -134,59 +142,60 @@ curl_setopt_array(<span style="color: #906030">$curl</span>, <span style="color:
 
 
 <span style="color: #808080">// kami akan memberitahu jika update. :)</span>
-</pre></div>
+</pre>
+            </div>
 
 
-</div>
-<br><br>
-
-<h3>Respon</h3>
-<div>
-    Token Tidak Valid <br>
-    {"status":false,"message":"Api key salah"}
-    <br><br>
-    
-    Nomer Tidak Valid <br>
-    {"status":false,"message":"Harap scan qr terlebih dahulu"}
-    <br><br>
-    
-    Pesan Kosong <br>
-    {"status":false,"message":"Parameter salah"}
-    <br><br>
-    
-    Gagal Request <br>
-    {"status":false,"message":"Error"}
-    <br><br>
-    
-    Url Tidak Valid <br>
-    {"status":false,"message":"Url Tidak Valid"}
-    <br><br>
-    
-    Bukan File Gambar <br>
-    {"status":false,"message":"Extensi Tidak Dikenal"}
-    <br><br>
-    
-    Sukses Request <br>
-    {"status":true,"message":"Pesan berhasil dikirim"}
-    <br><br>
-    
-   
-   
-</div>
-<!-- /.container-fluid -->
-
-</div>
-<!-- End of Main Content -->
-
-<!-- Footer -->
-<footer class="sticky-footer bg-white">
-    <div class="container my-auto">
-        <div class="copyright text-center my-auto">
-            <span>Copyright &copy; <a href="https://web.facebook.com/menz.pedia.96/">mnzcreate</a></span>
         </div>
+        <br><br>
+
+        <h3>Respon</h3>
+        <div>
+            Token Tidak Valid <br>
+            {"status":false,"message":"Api key salah"}
+            <br><br>
+
+            Nomer Tidak Valid <br>
+            {"status":false,"message":"Harap scan qr terlebih dahulu"}
+            <br><br>
+
+            Pesan Kosong <br>
+            {"status":false,"message":"Parameter salah"}
+            <br><br>
+
+            Gagal Request <br>
+            {"status":false,"message":"Error"}
+            <br><br>
+
+            Url Tidak Valid <br>
+            {"status":false,"message":"Url Tidak Valid"}
+            <br><br>
+
+            Bukan File Gambar <br>
+            {"status":false,"message":"Extensi Tidak Dikenal"}
+            <br><br>
+
+            Sukses Request <br>
+            {"status":true,"message":"Pesan berhasil dikirim"}
+            <br><br>
+
+
+
+        </div>
+        <!-- /.container-fluid -->
+
     </div>
-</footer>
-<!-- End of Footer -->
+    <!-- End of Main Content -->
+
+    <!-- Footer -->
+    <footer class="sticky-footer bg-white">
+        <div class="container my-auto">
+            <div class="copyright text-center my-auto">
+                <span>Copyright &copy; <a href="https://m-pedia.id">M pedia</a></span>
+            </div>
+        </div>
+    </footer>
+    <!-- End of Footer -->
 
 </div>
 <!-- End of Content Wrapper -->
@@ -199,8 +208,7 @@ curl_setopt_array(<span style="color: #906030">$curl</span>, <span style="color:
     <i class="fas fa-angle-up"></i>
 </a>
 <!-- Logout Modal-->
-<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -212,7 +220,7 @@ curl_setopt_array(<span style="color: #906030">$curl</span>, <span style="color:
             <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
             <div class="modal-footer">
                 <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                <a class="btn btn-primary" href="<?= $base_url;?>auth/logout.php">Logout</a>
+                <a class="btn btn-primary" href="<?= $base_url; ?>auth/logout.php">Logout</a>
             </div>
         </div>
     </div>
@@ -235,9 +243,7 @@ curl_setopt_array(<span style="color: #906030">$curl</span>, <span style="color:
 <!-- Page level custom scripts -->
 <script src="<?= $base_url; ?>js/demo/datatables-demo.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
-    integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
-    crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js" integrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw==" crossorigin="anonymous"></script>
 <script>
     <?php
 

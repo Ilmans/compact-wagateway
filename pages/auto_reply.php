@@ -20,7 +20,7 @@ if (get("act") == "hapus") {
 if (post("nomor")) {
     $nomor = post("nomor");
     $keyword = post("keyword");
-    $respon = post("response");
+    $respon = utf8_encode(post("response"));
     if (!empty($_FILES['media']) && $_FILES['media']['error'] == UPLOAD_ERR_OK) {
         // Be sure we're dealing with an upload
         if (is_uploaded_file($_FILES['media']['tmp_name']) === false) {
@@ -72,7 +72,7 @@ if (post("nomor")) {
     if (mysqli_num_rows($cek) > 0) {
         toastr_set("error", "Nomor dengan keyword tersebut sudah ada");
     } else {
-        $q = mysqli_query($koneksi, "INSERT INTO autoreply VALUES ('','$keyword','$respon','$media','$nomor','$u')");
+        $q = mysqli_query($koneksi, "INSERT INTO autoreply VALUES (null,'$keyword','$respon','$media','$nomor','$u')");
         toastr_set("success", "Sukses menambahkan autoreply");
     }
 }
@@ -114,7 +114,7 @@ require_once('../templates/header.php');
                             echo '<tr>';
                             echo '<td>' . $row['nomor'] . '</td>';
                             echo '<td>' . $row['keyword'] . '</td>';
-                            echo '<td>' . $row['response'] . '</td>';
+                            echo '<td>' . utf8_decode($row['response']) . '</td>';
                             echo '<td>' . $row['media'] . '</td>';
                             echo '<td><a class="btn btn-danger" href="auto_reply.php?act=hapus&id=' . $row['id'] . '">Hapus</a></td>';
                             echo '</tr>';
@@ -137,7 +137,7 @@ require_once('../templates/header.php');
 <footer class="sticky-footer bg-white">
     <div class="container my-auto">
         <div class="copyright text-center my-auto">
-            <span>Copyright &copy; <a href="https://web.facebook.com/menz.pedia.96/">mnzcreate</a></span>
+            <span>Copyright &copy; <a href="https://m-pedia.id">M pedia</a></span>
         </div>
     </div>
 </footer>
@@ -200,7 +200,7 @@ require_once('../templates/header.php');
                     <br>
                     <label> Media </label>
                     <input type="file" name="media" class="form-control">
-                    <p class="text-small text-danger">*jpg/png/pdf</p>
+                    <p class="text-small text-danger">*jpg/png/pdf maximal 1mb</p>
                     <label> Response </label>
                     <textarea name="response" class="form-control" required></textarea>
                     <br>

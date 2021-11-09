@@ -2,6 +2,14 @@
 include_once("koneksi.php");
 session_start();
 
+function url_wa()
+{
+    global $base_url;
+    //  return $base_url; // untuk di hosting
+    return 'http://localhost:3000/'; // untuk di local
+}
+
+
 function get($param)
 {
     global $koneksi;
@@ -108,12 +116,7 @@ function getLastID($table)
     return $row['id'];
 }
 
-function url_wa()
-{
-    global $base_url;
-    return $base_url; // untuk di hosting
-    // return 'http://localhost:3000/'; // untuk di local
-}
+
 
 function api_key($username)
 {
