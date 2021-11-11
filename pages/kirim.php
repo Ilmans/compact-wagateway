@@ -8,7 +8,7 @@ if ($login == 0) {
 
 if (post("pesan")) {
     $username = $_SESSION['username'];
-    $pesan = utf8_encode(post("pesan"));
+    $pesan = post("pesan");
     $sender = post("device");
     // var_dump($sender); die;
     $jadwal = date("Y-m-d H:i:s", strtotime(post("tgl") . " " . post("jam")));
@@ -59,7 +59,7 @@ if (post("pesan")) {
             $pesannya = strtr($pesan, array(
                 '{nama}' => $data2['nama'],
             ));
-            $pesannya2 = utf8_encode($pesannya);
+            $pesannya2 = $pesannya;
             if ($media == null) {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `jadwal`, `make_by`)
               VALUES('$sender','$n', '$pesannya2', '$jadwal','$username')");
@@ -77,7 +77,7 @@ if (post("pesan")) {
             $pesannya = strtr($pesan, array(
                 '{nama}' => $data['nama'],
             ));
-            $pesannya2 = utf8_encode($pesannya);
+            $pesannya2 = $pesannya;
             $n = $data['nomor'];
             if ($media == null) {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `jadwal`, `make_by`)
@@ -156,7 +156,7 @@ if (post("pesan2")) {
                 '{nama}' => $data2['nama'],
             ));
 
-            $pesannya2 = utf8_encode($pesannya);
+            $pesannya2 = $pesannya;
             if ($media == null) {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `jadwal`, `make_by`)
               VALUES('$sender','$n', '$pesannya2', '$jadwal','$username')");
@@ -172,7 +172,7 @@ if (post("pesan2")) {
             $pesannya = strtr($data['pesan'], array(
                 '{nama}' => $data['nama'],
             ));
-            $pesannya2 = utf8_encode($pesannya);
+            $pesannya2 = $pesannya;
             $n = $data['nomor'];
             if ($media == null) {
                 $q = mysqli_query($koneksi, "INSERT INTO pesan(`sender`,`nomor`, `pesan`, `jadwal`, `make_by`)
@@ -246,7 +246,7 @@ require_once('../templates/header.php');
                             echo '<tr>';
                             echo '<td>' . $row['sender'] . '</td>';
                             echo '<td>' . $row['nomor'] . '</td>';
-                            echo '<td>' . utf8_decode($row['pesan'])  . '</td>';
+                            echo '<td>' . $row['pesan']  . '</td>';
                             echo '<td>' . $row['media'] . '</td>';
                             echo '<td>' . $row['jadwal'] . '</td>';
                             if ($row['status'] == "TERKIRIM") {

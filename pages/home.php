@@ -324,7 +324,7 @@ require_once('../templates/header.php');
     toastr_show();
     ?>
     // ini socket untuk di hosting
-    // var socket = io();
+    //var socket = io();
 
     // ini socket untuk di localhost
     var socket = io('http://localhost:3000', {

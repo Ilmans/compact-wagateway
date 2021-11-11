@@ -29,10 +29,11 @@ app.get('*', function(req, res) {
 
 //konfigurasi koneksi
 const db = mysql.createConnection({
-  host: 'localhost',
-  user: 'root',
-  password: '',
-  database: 'wav4',
+	host: 'localhost',
+	user: 'root',
+	password: '',
+	database: 'wav4',
+    charset : 'utf8mb4'
 });
  
 //connect ke database
@@ -276,7 +277,7 @@ io.on('connection', function (socket) {
 
 // cronjob
 // cronjob
-
+// script by mpedia.id , email ilmansunannudin2@gmail.com or whatsapp 082298859671 for support.
 cron.schedule('* * * * *', function () {
 	console.log('cronjob berjalan')
 	// console.log('ada init')
@@ -449,7 +450,7 @@ if(client.state == 'open'){
 });
 
 // END API
-
+// script by mpedia.id , email ilmansunannudin2@gmail.com or whatsapp 082298859671 for support.
 //function kebutuhan webhook
 function kirimwebhook(sender, message, m ,conn,link) {
    
@@ -482,7 +483,7 @@ function kirimwebhook(sender, message, m ,conn,link) {
 	);
 }
 
-
+// script by mpedia.id , email ilmansunannudin2@gmail.com or whatsapp 082298859671 for support.
 
 server.listen(configs.port, function () {
     console.log('App running on *: ' + configs.port);

@@ -11,7 +11,7 @@ if ($login == 0) {
 if (post("nama")) {
     $nama = post("nama");
     $nomor = post("nomor");
-    $pesan = utf8_encode(post("pesan"));
+    $pesan = post("pesan");
     $u = $_SESSION['username'];
 
 
@@ -82,7 +82,7 @@ require_once('../templates/header.php');
                             echo '<td>' . $row['id'] . '</td>';
                             echo '<td>' . $row['nama'] . '</td>';
                             echo '<td>' . $row['nomor'] . '</td>';
-                            echo '<td>' . utf8_decode($row['pesan']) . '</td>';
+                            echo '<td>' . $row['pesan'] . '</td>';
                             echo '<td><a class="btn btn-danger" href="nomor.php?act=hapus&id=' . $row['id'] . '">Hapus</a></td>';
                             echo '</tr>';
                         }

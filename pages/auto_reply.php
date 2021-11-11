@@ -20,7 +20,7 @@ if (get("act") == "hapus") {
 if (post("nomor")) {
     $nomor = post("nomor");
     $keyword = post("keyword");
-    $respon = utf8_encode(post("response"));
+    $respon = post("response");
     if (!empty($_FILES['media']) && $_FILES['media']['error'] == UPLOAD_ERR_OK) {
         // Be sure we're dealing with an upload
         if (is_uploaded_file($_FILES['media']['tmp_name']) === false) {
@@ -114,7 +114,7 @@ require_once('../templates/header.php');
                             echo '<tr>';
                             echo '<td>' . $row['nomor'] . '</td>';
                             echo '<td>' . $row['keyword'] . '</td>';
-                            echo '<td>' . utf8_decode($row['response']) . '</td>';
+                            echo '<td>' . $row['response'] . '</td>';
                             echo '<td>' . $row['media'] . '</td>';
                             echo '<td><a class="btn btn-danger" href="auto_reply.php?act=hapus&id=' . $row['id'] . '">Hapus</a></td>';
                             echo '</tr>';
