@@ -58,10 +58,10 @@ const mkZap = async (id) => {
     const conn =  new WAConnection()
     conn.version = [3, 3234, 9];
     conn.setMaxListeners(0)
-    conn.autoReconnect = ReconnectMode.onConnectionLost;
     conn.browserDescription = ['MPWA', 'Chrome'];
-
-     await conn.loadAuthInfo(`./whatsapp-session-${id}.json`)
+    
+    conn.autoReconnect = ReconnectMode.onconnection;
+    await conn.loadAuthInfo(`./whatsapp-session-${id}.json`)
     if (conn.state == 'open'){
         return conn;
     } else {
@@ -98,9 +98,9 @@ const createSession = function (id) {
     const conn =  new WAConnection()
     conn.version = [3, 3234, 9];
     conn.setMaxListeners(0)
-    conn.autoReconnect = ReconnectMode.onConnectionLost;
     conn.browserDescription = ['MPWA', 'Chrome'];
-  
+   conn.autoReconnect = ReconnectMode.onConnectionLost;
+    
     console.log('Creating session: ' + id);
     const SESSION_FILE_PATH = `./whatsapp-session-${id}.json`;
     let sessionCfg;
@@ -157,6 +157,7 @@ setSessionsFile(savedSessions);
 
 conn.on('close', ({ reason }) => {
 	if (reason == 'invalid_session') {
+        console.log(conn)
     const nomors =  phoneNumberFormatter(conn.user.jid);
     const nomor = nomors.replace(/\D/g, '');
     console.log(nomor)

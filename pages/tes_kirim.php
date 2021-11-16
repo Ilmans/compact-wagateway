@@ -33,7 +33,7 @@ if (post("nomormedia")) {
     if ($res['status'] == "true") {
         toastr_set("success", "Pesan terkirim");
     } else {
-        toastr_set("error", $res['message']);
+        toastr_set("error", $res['response']);
     }
 }
 require('../templates/header.php')

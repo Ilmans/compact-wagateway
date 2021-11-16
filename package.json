@@ -1,7 +1,7 @@
 {
   "name": "@adiwajshing/baileys",
-  "version": "3.5.2",
-  "version_wamp": "4.4.1",
+  "version": "3.5.3",
+  "version_wamp": "4.6.1",
   "description": "WhatsApp Web API",
   "homepage": "https://github.com/adiwajshing/Baileys",
   "scripts": {
@@ -10,15 +10,12 @@
   "author": "Ilman Sunannudin",
   "license": "MIT",
   "dependencies": {
-    "@adiwajshing/baileys": "^3.5.2",
+    "@adiwajshing/baileys": "^3.5.3",
     "express": "^4.17.1",
-    "express-fileupload": "^1.2.1",
-    "fs": "0.0.1-security",
-    "http": "0.0.1-security",
     "mysql": "^2.18.1",
     "node-cron": "^3.0.0",
     "qrcode": "^1.4.4",
     "request": "^2.88.2",
-    "socket.io": "^3.1.2"
+    "socket.io": "^4.3.2"
   }
 }

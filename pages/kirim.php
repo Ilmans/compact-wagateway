@@ -190,13 +190,19 @@ if (post("pesan2")) {
 
 if (get("act") == "ku") {
     $id_blast = get("id");
-    $q = mysqli_query($koneksi, "UPDATE `pesan` SET `status`='MENUNGGU JADWAL' WHERE `id_blast`='$id_blast' AND `status`='GAGAL'");
+    $q = mysqli_query($koneksi, "UPDATE `pesan` SET `status`='MENUNGGU JADWAL' WHERE `id`='$id_blast' AND `status`='GAGAL'");
     toastr_set("success", "Sukses mengirim ulang blast");
     redirect("kirim.php");
 }
 
 if (get("act") == "hd") {
     $q = mysqli_query($koneksi, "DELETE FROM pesan WHERE `status`='TERKIRIM'");
+    toastr_set("success", "Sukses menghapus pesan");
+    redirect("kirim.php");
+}
+if (get("act") == "ha") {
+    $u = $_SESSION['username'];
+    $q = mysqli_query($koneksi, "DELETE  FROM pesan WHERE `make_by` = '$u' ");
     toastr_set("success", "Sukses menghapus pesan");
     redirect("kirim.php");
 }
@@ -218,9 +224,10 @@ require_once('../templates/header.php');
 
     <!-- DataTales Example -->
     <div class="card shadow mb-4">
-        <div class="card-header py-3">
+        <div class="card-header py-3 ">
             <h6 class="m-0 font-weight-bold text-primary" style="display:contents">Data Pesan</h6>
-            <a class="btn btn-danger float-right" href="kirim.php?act=hd">Hapus data (terkirim)</a>
+            <a class="btn btn-danger float-right ml-4" href="kirim.php?act=hd">Hapus (terkirim)</a>
+            <a class="btn btn-danger float-right" href="kirim.php?act=ha">Hapus (Semua)</a>
         </div>
         <div class="card-body">
             <div class="table-responsive">
@@ -258,7 +265,7 @@ require_once('../templates/header.php');
                             }
 
                             if ($row['status'] == "GAGAL") {
-                                echo '<td class="button-container-' . $row['id'] . '"><a style="margin:5px" class="btn btn-success" href="kirim.php?act=ku&id=' . $row['id_blast'] . '">Kirim Ulang</a><a style="margin:5px" class="btn btn-danger" href="hapus_pesan.php?id=' . $row['id'] . '">Hapus</a></td>';
+                                echo '<td class="button-container-' . $row['id'] . '"><a style="margin:5px" class="btn btn-success" href="kirim.php?act=ku&id=' . $row['id'] . '">Kirim Ulang</a><a style="margin:5px" class="btn btn-danger" href="hapus_pesan.php?id=' . $row['id'] . '">Hapus</a></td>';
                             } else {
                                 echo '<td class="button-container-' . $row['id'] . '"><a class="btn btn-danger" href="hapus_pesan.php?id=' . $row['id'] . '">Hapus</a></td>';
                             }

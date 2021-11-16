@@ -1,7 +1,7 @@
 <?php
 include_once("koneksi.php");
 session_start();
-
+$licensekey = 'f5aea10c-a302-4608-ab27-95b49cc506db	'; // Put license key here
 function url_wa()
 {
     global $base_url;
@@ -9,6 +9,20 @@ function url_wa()
     return 'http://localhost:3000/'; // untuk di local
 }
 
+// dengan curl
+// require_once('license.php');
+// $lvs = new LVS([]);
+// if ($lvs->is_valid_license($licensekey) == false) {
+//     redirect('https://license.m-pedia.my.id/invalid.html');
+// }
+// tanpa curl
+// $host = $_SERVER['HTTP_HOST'];
+// $url = 'https://m-pedia.my.id/api/v1/validate/license?apikey=pmvkY1bDs8bH6vutZaNboAc5&licensekey=' . $licensekey . '&host=' . $host;
+
+// $result = json_decode(file_get_contents($url));
+// if ($result->code != 600) {
+//     redirect('https://license.m-pedia.my.id/invalid.html');
+// }
 
 function get($param)
 {
@@ -174,18 +188,29 @@ function sendMSG($number, $msg, $sender)
         "message" => $msg
     ];
 
-    $ch = curl_init();
-    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/x-www-form-urlencoded']);
-    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
-    curl_setopt($ch, CURLOPT_URL, $url);
-    //  curl_setopt($ch, CURLOPT_TIMEOUT_MS, 10000);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-    $result = curl_exec($ch);
-    curl_close($ch);
-    return json_decode($result, true);
+    $curl = curl_init();
+
+    curl_setopt_array($curl, array(
+        CURLOPT_URL => $url,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 0,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST => 'POST',
+        CURLOPT_POSTFIELDS => 'sender=' . $sender . '&number=' . $number . '&message=' . $msg . '',
+        CURLOPT_HTTPHEADER => array(
+            'Content-Type: application/x-www-form-urlencoded'
+        ),
+    ));
+
+    $response = curl_exec($curl);
+
+    curl_close($curl);
+    // var_dump(json_decode($response));
+    // die;
+    return json_decode($response, true);
 }
 
 function sendMedia($number, $message, $sender, $filetype, $filename, $urll)
@@ -201,17 +226,29 @@ function sendMedia($number, $message, $sender, $filetype, $filename, $urll)
         'filetype' => $filetype,
     ];
     //var_dump($data); die;
-    $ch = curl_init();
-    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/x-www-form-urlencoded']);
-    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
-    curl_setopt($ch, CURLOPT_URL, $url);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-    $result = curl_exec($ch);
-    curl_close($ch);
-    return json_decode($result, true);
+
+
+    $curl = curl_init();
+
+    curl_setopt_array($curl, array(
+        CURLOPT_URL => 'http://localhost:3000/send-media',
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_MAXREDIRS => 10,
+        CURLOPT_TIMEOUT => 0,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+        CURLOPT_CUSTOMREQUEST => 'POST',
+        CURLOPT_POSTFIELDS => 'sender=' . $sender . '&number=' . $number . '&caption=' . $message . '&url=' . $urll . '&filename=' . $filename . '&filetype=' . $filetype . '',
+        CURLOPT_HTTPHEADER => array(
+            'Content-Type: application/x-www-form-urlencoded'
+        ),
+    ));
+
+    $response = curl_exec($curl);
+
+    curl_close($curl);
+    return json_decode($response, true);
 }
 
 function cekStatusWA()
